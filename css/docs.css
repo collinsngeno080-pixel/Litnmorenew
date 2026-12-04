@@ -1,0 +1,53 @@
+/* Imported reference, legal and blog pages (content brought in from litnmore.com) */
+.doc-wrap{padding-top:64px;padding-bottom:96px}
+.doc{max-width:900px;margin:0 auto;font-size:16px;line-height:1.7;color:#2B2826}
+.doc h2{margin:48px 0 16px;font-size:28px;font-weight:800;line-height:1.2;color:#1A1A1A;letter-spacing:-0.3px}
+.doc h3{margin:32px 0 12px;font-size:19px;font-weight:700;color:#1A1A1A}
+.doc p{margin:0 0 16px}
+.doc ul,.doc ol{margin:0 0 20px;padding-left:22px}
+.doc li{margin-bottom:8px}
+.doc a{color:#8B1A1A;font-weight:600}
+.doc strong{color:#1A1A1A}
+.doc section{scroll-margin-top:100px}
+.doc > *:first-child, .doc section:first-of-type h2{margin-top:0}
+/* Tables */
+.doc table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:15px;background:#FFFFFF}
+.doc th,.doc td{border:1px solid #E6DED5;padding:11px 14px;text-align:left;vertical-align:top}
+.doc th{background:#8B1A1A;color:#FFFFFF;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+.doc tbody tr:nth-child(even) td{background:#FBF8F4}
+.doc td.value-col{font-weight:700;color:#8B1A1A;white-space:nowrap}
+.blog-table{overflow-x:auto}
+/* Intro, disclaimer, boxes */
+.doc .intro{margin-bottom:32px}
+.doc .disclaimer{background:#FBF4F2;border-radius:12px;padding:16px 20px;font-size:15px}
+.doc .callout,.doc .note-box,.doc .standard-box,.doc .chain-custody-box{background:#F7F3EE;border-radius:14px;padding:20px 24px;margin:8px 0 28px}
+.doc .standard-box,.doc .chain-custody-box{background:#FFFFFF;border:1px solid #E6DED5}
+.doc .callout-title,.doc .note-box-title,.doc .standard-box-title{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8B1A1A;margin-bottom:8px}
+.doc .callout p:last-child,.doc .note-box p:last-child,.doc .standard-box p:last-child{margin-bottom:0}
+/* Quick navigation */
+.doc .quick-nav{background:#FFFFFF;border:1px solid #E6DED5;border-radius:16px;padding:22px 26px;margin:0 0 40px;box-shadow:0 6px 24px rgba(26,26,26,0.05)}
+.doc .quick-nav h3{margin:0 0 10px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#8B1A1A}
+.doc .quick-nav ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 24px}
+.doc .quick-nav a{text-decoration:none}
+/* EDRM stages and glossary */
+.doc .edrm-framework{margin:0 0 36px}
+.doc .edrm-stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.doc .stage{background:#8B1A1A;color:#FFFFFF;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px}
+.doc .glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.doc .glossary-item{background:#F7F3EE;border-radius:12px;padding:16px 18px}
+.doc .glossary-term{font-weight:800;color:#8B1A1A;margin-bottom:4px}
+.doc .glossary-def{font-size:15px}
+/* Blog */
+.doc .blog-list{list-style:none;padding:0;margin:0}
+.doc .blog-list li{border-top:1px solid #E6DED5;padding:26px 0}
+.doc .blog-list h2{margin:0 0 8px;font-size:22px}
+.doc .blog-list a{text-decoration:none}
+.doc .blog-list a:hover h2{color:#8B1A1A}
+.doc .blog-back{font-size:14px;margin-bottom:24px}
+.doc .blog-back a{text-decoration:none}
+@media (max-width: 900px){
+  .doc{font-size:15px}
+  .doc h2{font-size:24px}
+  .doc table{display:block;overflow-x:auto;white-space:normal}
+  .doc td.value-col{white-space:normal}
+}
