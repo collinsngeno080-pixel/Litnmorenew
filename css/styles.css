@@ -154,3 +154,10 @@ a:hover{color:var(--red-dark)}
 
 /* About Us photo: shorter on phones */
 @media (max-width: 900px){.about-photo{height:340px !important}}
+
+/* Contact form card: full width on phones (Kris, 4 Dec) */
+.form-card{padding:40px}
+@media (max-width: 600px){.form-card{padding:0;border:0;box-shadow:none;background:transparent}}
+
+/* Footer links: 44px tap targets on phones (Kris, 4 Dec) */
+@media (max-width: 900px){.ftr a{display:inline-flex;align-items:center;min-height:44px}}

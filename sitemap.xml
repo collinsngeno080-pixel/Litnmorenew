@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- litnmore.com sitemap for launch: the 22 URLs live on 6 Dec plus /how-it-works/ and /resources/. Add each new blog post as it goes live. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://litnmore.com/</loc></url>
+  <url><loc>https://litnmore.com/services/</loc></url>
+  <url><loc>https://litnmore.com/about-us/</loc></url>
+  <url><loc>https://litnmore.com/contact-us/</loc></url>
+  <url><loc>https://litnmore.com/how-it-works/</loc></url>
+  <url><loc>https://litnmore.com/resources/</loc></url>
+  <url><loc>https://litnmore.com/litigation-stats/</loc></url>
+  <url><loc>https://litnmore.com/edrm/</loc></url>
+  <url><loc>https://litnmore.com/privacy-policy/</loc></url>
+  <url><loc>https://litnmore.com/blog/</loc></url>
+  <url><loc>https://litnmore.com/blog/what-to-send-for-trial-exhibit-binders/</loc></url>
+  <url><loc>https://litnmore.com/blog/how-many-trial-exhibit-binders/</loc></url>
+  <url><loc>https://litnmore.com/trial-binder/</loc></url>
+  <url><loc>https://litnmore.com/trial-binder/services/</loc></url>
+  <url><loc>https://litnmore.com/trial-binder/how-it-works/</loc></url>
+  <url><loc>https://litnmore.com/trial-binder/about/</loc></url>
+  <url><loc>https://litnmore.com/trial-binder/contact/</loc></url>
+  <url><loc>https://litnmore.com/trial-support/</loc></url>
+  <url><loc>https://litnmore.com/trial-support/how-it-works/</loc></url>
+  <url><loc>https://litnmore.com/trial-support/contact-us/</loc></url>
+  <url><loc>https://litnmore.com/trial-support-terms/</loc></url>
+  <url><loc>https://litnmore.com/terms-and-conditions/</loc></url>
+  <url><loc>https://litnmore.com/quick-hello/</loc></url>
+  <url><loc>https://litnmore.com/email-collection/</loc></url>
+</urlset>
