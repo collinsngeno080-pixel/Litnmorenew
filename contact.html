@@ -115,62 +115,90 @@
       <div class="card form-card" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box;">
         <h2 style="margin: 0 0 6px; font-size: 26px; font-weight: 800;">Start your project</h2>
         <p class="body" style="margin-bottom: 20px;">Tell us about the job. We reply with a secure upload link and confirm the plan, budget and timeline.</p>
-        <!-- Lit & More Contact Us form in HubSpot (same form as litnmore.com/contact-us/) -->
-        <script src="https://js-na2.hsforms.net/forms/embed/243506781.js" defer></script>
-        <div class="hs-form-frame" data-region="na2" data-form-id="9d8b84c4-e2d3-401b-bd36-c894b95740f2" data-portal-id="243506781"></div>
-        <!-- The earlier custom two-part form design is kept below, unused, so it can be switched back once its HubSpot field names are confirmed. -->
-        <template id="custom-form-design">
+        <!-- Contact form: our own form, sent to the HubSpot "Lit & More - Sales Intake - Contact Form" (9d8b84c4, portal 243506781) by js/main.js.
+             Field names below are the HubSpot internal names. If a field is added or changed in HubSpot, update it here too. -->
         <form id="project-form" novalidate>
 
-          <!-- STEP 1 -->
+          <!-- PART 1 -->
           <fieldset class="fstep" data-step="1">
             <legend class="sr-only">Part 1: Your details</legend>
             <p class="mstep"><span>1</span>Your details</p>
-            <div>
-              <h2 style="margin: 0 0 6px; font-size: 26px; font-weight: 800;">Let's get started</h2>
-            </div>
             <div class="grid2">
-              <div class="field"><label for="c-first">First name <span class="req" aria-hidden="true">*</span></label><input id="c-first" name="first_name" type="text" autocomplete="given-name" required></div>
-              <div class="field"><label for="c-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="c-last" name="last_name" type="text" autocomplete="family-name" required></div>
+              <div class="field"><label for="c-first">First name <span class="req" aria-hidden="true">*</span></label><input id="c-first" name="firstname" type="text" autocomplete="given-name" required></div>
+              <div class="field"><label for="c-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="c-last" name="lastname" type="text" autocomplete="family-name" required></div>
               <div class="field"><label for="c-email">Email <span class="req" aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
               <div class="field"><label for="c-phone">Phone number</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="(239) 555-0123"></div>
             </div>
             <div class="field"><label for="c-service">Primary service interest <span class="req" aria-hidden="true">*</span></label>
-              <select id="c-service" name="service" required>
+              <select id="c-service" name="primary_service_interest" required>
                 <option value="">Choose one</option>
-                <option>Trial Binders</option>
-                <option>Trial Support Services</option>
-                <option>Other</option>
+                <option value="Trial Binder – Litigation Support">Trial Binders</option>
+                <option value="Trial Support Services.">Trial Support Services</option>
+                <option value="Other">Other</option>
               </select>
             </div>
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <div class="hp" aria-hidden="true"><label for="c-website">Website</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <p class="form-error" id="err-1" role="alert" hidden>Please fill in the fields marked * with a valid email.</p>
           </fieldset>
 
-          <!-- STEP 2 -->
-          <fieldset class="fstep" data-step="2">
+          <!-- PART 2: shown once a service is chosen; questions match the HubSpot form's logic -->
+          <fieldset class="fstep" data-step="2" hidden>
             <legend class="sr-only">Part 2: Project details</legend>
             <p class="mstep"><span>2</span>Project details</p>
-            <div>
-              <h2 style="margin: 0 0 6px; font-size: 26px; font-weight: 800;">Tell us about the project</h2>
+
+            <div class="svc" data-for="Trial Binder – Litigation Support" hidden>
+              <div class="grid2">
+                <div class="field"><label for="t-matter">Trial matter name</label><input id="t-matter" name="trial_matter_name" type="text"></div>
+                <div class="field"><label for="t-location">Trial location</label><input id="t-location" name="trial_location" type="text" placeholder="Courthouse, city"></div>
+                <div class="field"><label for="t-date">Trial date</label><input id="t-date" name="trial_date" type="date"></div>
+                <div class="field"><label for="t-deadline">Project deadline</label><input id="t-deadline" name="project_deadline" type="date"></div>
+                <div class="field"><label for="t-sets">Binder set quantity</label><input id="t-sets" name="binder_set_quantity" type="number" min="1" inputmode="numeric"></div>
+                <div class="field"><label for="t-color">Binder color</label>
+                  <select id="t-color" name="binder_color_request"><option value="">Choose one</option><option value="white">White</option><option value="black">Black</option><option value="note_sure">Not sure</option></select></div>
+              </div>
+              <div class="grid2">
+                <fieldset class="field opts"><legend>Page printing</legend>
+                  <label><input type="radio" name="page_printing_option" value="single_sided"> Single sided</label>
+                  <label><input type="radio" name="page_printing_option" value="double_sided"> Double sided</label></fieldset>
+                <fieldset class="field opts"><legend>Color printing</legend>
+                  <label><input type="radio" name="color_printing_preference" value="color_where_needed"> Color where needed</label>
+                  <label><input type="radio" name="color_printing_preference" value="all_black_&amp;_white"> All black &amp; white</label></fieldset>
+                <fieldset class="field opts"><legend>Tab range</legend>
+                  <label><input type="checkbox" name="tab_range_option_" value="numerical"> Numerical</label>
+                  <label><input type="checkbox" name="tab_range_option_" value="alphabetical"> Alphabetical</label>
+                  <label><input type="checkbox" name="tab_range_option_" value="custom"> Custom</label></fieldset>
+                <fieldset class="field opts"><legend>Media files (audio, video)</legend>
+                  <label><input type="radio" name="media_files_handling" value="placeholder"> Placeholder page</label>
+                  <label><input type="radio" name="media_files_handling" value="save_to_USB"> Save to USB</label></fieldset>
+                <fieldset class="field opts"><legend>Excel files</legend>
+                  <label><input type="radio" name="excel_files_handling" value="Placeholder"> Placeholder page</label>
+                  <label><input type="radio" name="excel_files_handling" value="Save to USB"> Save to USB</label></fieldset>
+                <div class="field"><label for="t-more">Additional trial services needed?</label>
+                  <select id="t-more" name="additional_trial_services_required"><option value="">Choose one</option><option value="YES">Yes</option><option value="NO">No</option></select></div>
+              </div>
             </div>
-            <div class="grid2">
-              <div class="field"><label for="c-firm">Law firm</label><input id="c-firm" name="firm" type="text" autocomplete="organization"></div>
-              <div class="field"><label for="c-date">Deadline</label><input id="c-date" name="deadline" type="date"></div>
+
+            <div class="svc" data-for="Trial Binder – Litigation Support|Trial Support Services." hidden>
+              <div class="field"><label for="t-notes">Notes or special instructions</label><textarea id="t-notes" name="notes___special_instructions" rows="4" placeholder="Anything we should know: page count, delivery location, what you need handled"></textarea></div>
             </div>
-            <div class="field"><label for="c-details">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="c-details" name="details" rows="5" required placeholder="Number of sets, page count, special instructions, delivery location"></textarea></div>
+
+            <div class="svc" data-for="Other" hidden>
+              <div class="field"><label for="o-other">What do you need?</label><textarea id="o-other" name="in_case_of_other" rows="4"></textarea></div>
+            </div>
+
             <p class="body" style="font-size: 14px;">No need to attach files here. We'll email you a secure upload link once we've confirmed the details.</p>
-            <p class="form-error" id="err-2" role="alert" hidden>Please add a few project details.</p>
-            <div class="form-actions"><button type="submit" class="btn">Send request</button></div>
           </fieldset>
+
+          <p class="form-error" id="err-send" role="alert" hidden>Sorry, that didn't go through. Please try again, or call (239) 332-3369 or email <a href="mailto:support@litnmore.com">support@litnmore.com</a>.</p>
+          <div class="form-actions"><button type="submit" class="btn" id="form-send">Send request</button></div>
         </form>
-          <div id="form-thanks" hidden tabindex="-1" role="status" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 24px 0;">
-            <div style="width: 64px; height: 64px; border-radius: 50%; background: #8B1A1A; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></div>
-            <h2 style="margin: 0; font-size: 28px; font-weight: 800;">Thanks, we've got it.</h2>
-            <p class="lead">We'll email you a secure upload link, or you can share a link of your own.</p>
-            <button type="button" id="form-again" class="btn btn-o">Send another project</button>
-          </div>
-      
-        </template>
+        <div id="form-thanks" hidden tabindex="-1" role="status" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 24px 0;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: #8B1A1A; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></div>
+          <h2 style="margin: 0; font-size: 28px; font-weight: 800;">Thanks, we've got it.</h2>
+          <p class="lead">We'll email you a secure upload link, or you can share a link of your own.</p>
+          <button type="button" id="form-again" class="btn btn-o">Send another project</button>
+        </div>
       </div>
 
       <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
