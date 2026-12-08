@@ -46,7 +46,7 @@ a:hover{color:var(--red-dark)}
 .btn:hover{background:var(--red-dark);border-color:var(--red-dark);color:var(--white)}
 .btn-o{background:transparent;color:var(--red)}
 .btn-o:hover{background:var(--red);color:var(--white)}
-.btn-sm{font-size:15px;padding:11px 20px}
+.btn-sm{font-size:15px;padding:11px 20px;min-height:44px}
 .btn-white{background:var(--white);color:var(--red);border-color:var(--white)}
 .btn-white:hover{background:var(--warm);border-color:var(--warm);color:var(--red)}
 .btn-ghost{background:transparent;color:var(--white);border-color:var(--white)}
@@ -90,7 +90,7 @@ a:hover{color:var(--red-dark)}
 /* Contact page */
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field label{font-size:14px;font-weight:600}
-.field input,.field select,.field textarea{font-family:inherit;font-size:15px;color:var(--ink);background:var(--white);border:1px solid #CFC6BD;border-radius:8px;padding:13px 14px;min-height:48px;width:100%}
+.field input,.field select,.field textarea{font-family:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid #CFC6BD;border-radius:8px;padding:13px 14px;min-height:48px;width:100%}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
 .row{display:flex;gap:14px;align-items:flex-start}
 [hidden]{display:none !important}
